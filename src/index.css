@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Soft Academia Palette - Light Mode */
+    --background: 40 100% 95%; /* Soft Cream */
+    --foreground: 0 0% 31%; /* Slate Gray */
+
+    --card: 0 0% 100%; /* White */
+    --card-foreground: 0 0% 31%; /* Slate Gray */
+
+    --popover: 0 0% 100%; /* White */
+    --popover-foreground: 0 0% 31%; /* Slate Gray */
+
+    --primary: 0 38% 47%; /* Dusty Red (for buttons/accents) */
+    --primary-foreground: 0 0% 100%; /* White */
+
+    --secondary: 37 18% 80%; /* Taupe */
+    --secondary-foreground: 0 0% 31%; /* Slate Gray */
+
+    --muted: 37 18% 94%; /* Light Taupe */
+    --muted-foreground: 0 0% 50%; /* Medium Gray */
+
+    --accent: 115 32% 78%; /* Pastel Green */
+    --accent-foreground: 0 0% 31%; /* Slate Gray */
+
+    --destructive: 0 70% 60%; /* Keeping original bright red for warnings */
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 37 18% 88%; /* Taupe-based Border */
+    --input: 37 18% 88%; /* Taupe-based Input */
+    --ring: 0 38% 47%; /* Dusty Red */
+
+    --radius: 1rem;
+    
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(0 35% 55%) 100%);
+    --gradient-secondary: linear-gradient(135deg, hsl(var(--secondary)) 0%, hsl(37 20% 85%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(var(--accent)) 0%, hsl(115 30% 82%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(var(--background)) 0%, hsl(40 50% 92%) 100%);
+    
+    --shadow-soft: 0 2px 20px -5px hsl(37 20% 40% / 0.1); /* Adjusted shadow to be warmer */
+    --shadow-card: 0 4px 30px -8px hsl(37 20% 40% / 0.12);
+    --shadow-hover: 0 8px 40px -10px hsl(37 20% 40% / 0.18);
+    
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Map sidebar colors to the new theme */
+    --sidebar-background: hsl(var(--background));
+    --sidebar-foreground: hsl(var(--foreground));
+    --sidebar-primary: hsl(var(--primary));
+    --sidebar-primary-foreground: hsl(var(--primary-foreground));
+    --sidebar-accent: 37 18% 94%; /* Muted Taupe */
+    --sidebar-accent-foreground: hsl(var(--foreground));
+    --sidebar-border: hsl(var(--border));
+    --sidebar-ring: hsl(var(--ring));
+  }
+
+  .dark {
+    /* Soft Academia Palette - Dark Mode */
+    --background: 40 10% 15%; /* Dark Warm Brown */
+    --foreground: 40 25% 90%; /* Light Cream */
+
+    --card: 40 10% 20%;
+    --card-foreground: 40 25% 90%;
+
+    --popover: 40 10% 20%;
+    --popover-foreground: 40 25% 90%;
+
+    --primary: 0 38% 60%; /* Lighter Dusty Red */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 37 10% 30%; /* Dark Taupe */
+    --secondary-foreground: 40 25% 90%;
+
+    --muted: 37 10% 22%;
+    --muted-foreground: 37 10% 65%;
+
+    --accent: 115 20% 40%; /* Dark Pastel Green */
+    --accent-foreground: 40 25% 90%;
+
+    --destructive: 0 65% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 37 10% 25%;
+    --input: 37 10% 25%;
+    --ring: 0 38% 60%;
+    
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(0 35% 68%) 100%);
+    --gradient-secondary: linear-gradient(135deg, hsl(var(--secondary)) 0%, hsl(37 10% 35%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(var(--accent)) 0%, hsl(115 20% 45%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(var(--background)) 0%, hsl(40 10% 12%) 100%);
+
+    --shadow-soft: 0 2px 20px -5px hsl(0 0% 0% / 0.1);
+    --shadow-card: 0 4px 30px -8px hsl(0 0% 0% / 0.12);
+    --shadow-hover: 0 8px 40px -10px hsl(0 0% 0% / 0.18);
+    
+    /* Map sidebar colors to the new theme */
+    --sidebar-background: hsl(var(--background));
+    --sidebar-foreground: hsl(var(--foreground));
+    --sidebar-primary: hsl(var(--primary));
+    --sidebar-primary-foreground: hsl(var(--primary-foreground));
+    --sidebar-accent: 37 10% 22%; /* Muted Dark Taupe */
+    --sidebar-accent-foreground: hsl(var(--foreground));
+    --sidebar-border: hsl(var(--border));
+    --sidebar-ring: hsl(var(--ring));
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans; /* Apply sans-serif to body */
+  }
+  
+  /* Apply serif to all headers */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
